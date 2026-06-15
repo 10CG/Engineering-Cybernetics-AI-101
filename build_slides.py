@@ -96,13 +96,15 @@ def new_slide():
 # ===== S1 封面 =====
 s = new_slide()
 bar(s, 0, 0, 0.35, 7.5, RED)
-add_text(s, 1.0, 2.2, 11.5, 2.2, [
-    [("AI:炒作,", {"size":54,"bold":True,"color":INK}),
-     ("还是一场技术革命?", {"size":54,"bold":True,"color":RED})],
-], line_spacing=1.1)
-add_text(s, 1.05, 4.3, 11.0, 1.2, [
-    [("用钱学森的一把尺,给 AI 定位", {"size":24,"bold":True,"color":BLUE})],
-    [("从 1978,看到今天", {"size":18,"color":GRAY})],
+add_text(s, 1.0, 1.7, 11.9, 2.6, [
+    [("20 年后回看今天,", {"size":46,"bold":True,"color":INK})],
+    [("我们真的", {"size":46,"bold":True,"color":INK}),
+     ("看懂 AI", {"size":46,"bold":True,"color":RED}),
+     (" 了吗?", {"size":46,"bold":True,"color":INK})],
+], line_spacing=1.15)
+add_text(s, 1.05, 4.7, 11.2, 1.4, [
+    [("借钱学森的一把尺,重新打量你天天在用的 AI", {"size":22,"bold":True,"color":BLUE})],
+    [("不教你怎么用,先帮你看懂", {"size":18,"color":GRAY})],
 ], line_spacing=1.3)
 
 # ===== S2 一个问题 =====
