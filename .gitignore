@@ -1,0 +1,12 @@
+# Office 临时锁文件(PowerPoint 打开时产生)
+~$*
+
+# Python 缓存
+__pycache__/
+*.pyc
+
+# 自动生成的预览图(可由 export_png.py 随时重新生成,不入库以免每次改稿都产生大量变更)
+预览图/
+
+# 存盘被占用时的临时另存文件
+*-new.pptx
