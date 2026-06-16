@@ -112,19 +112,19 @@ s = new_slide()
 add_text(s, 0.7, 0.7, 12.0, 0.9, [[("20 年后回头看,", {"size":34,"bold":True,"color":INK}),
                                     ("AI 会是哪一种?", {"size":34,"bold":True,"color":RED})]])
 # 三张卡:(标题, [两行说明], 填充, 标题色, 说明色, 手色)
-cards = [("一阵风",   ["热一两年","就没人提了"],     LGRAY, INK,   INK,  INK),
-         ("一件好工具", ["留下来,","但没改变什么"],   LBLUE, BLUE,  INK,  BLUE),
-         ("一个新时代", ["像电、像互联网","从此回不去"], RED,   WHITE, PINK, WHITE)]
-cw, cgap, x0, cy, ch = 3.6, 0.57, 0.7, 1.9, 3.5
-for i,(t,desc,fc,tc,dc,hc) in enumerate(cards):
+# (标题, 依赖度关键词, 举例, 填充, 标题色, 关键词色, 举例色, 手色)
+cards = [("一阵风",   "一两年就忘了", "热闹过,没人再提",     LGRAY, INK,   INK,   GRAY, INK),
+         ("一件好工具", "可有可无",     "有了方便,没了照样过", LBLUE, BLUE,  INK,   GRAY, BLUE),
+         ("一个新时代", "再也离不开",   "像电、像网,回不去",   RED,   WHITE, WHITE, PINK, WHITE)]
+cw, cgap, x0, cy, ch = 3.6, 0.57, 0.7, 1.85, 3.6
+for i,(t,key,eg,fc,tc,kc,ec,hc) in enumerate(cards):
     x = x0 + i*(cw+cgap)
     rrect(s, x, cy, cw, ch, fc)
-    add_text(s, x+0.2, cy+0.35, cw-0.4, 0.9, [[(t, {"size":26,"bold":True,"color":tc})]], align=PP_ALIGN.CENTER)
-    add_text(s, x+0.2, cy+1.5, cw-0.4, 1.2, [[(desc[0], {"size":17,"color":dc})],
-                                              [(desc[1], {"size":17,"color":dc})]],
-             align=PP_ALIGN.CENTER, line_spacing=1.2)
-    add_text(s, x+0.2, cy+ch-0.95, cw-0.4, 0.8, [[("✋", {"size":30,"color":hc})]], align=PP_ALIGN.CENTER)
-add_text(s, 0.7, cy+ch+0.15, 11.93, 0.5, [[("越往右 —— 影响越久、越深   ──────►", {"size":15,"color":GRAY})]],
+    add_text(s, x+0.2, cy+0.3,  cw-0.4, 0.8, [[(t,   {"size":24,"bold":True,"color":tc})]], align=PP_ALIGN.CENTER)
+    add_text(s, x+0.2, cy+1.25, cw-0.4, 0.8, [[(key, {"size":23,"bold":True,"color":kc})]], align=PP_ALIGN.CENTER)
+    add_text(s, x+0.2, cy+2.15, cw-0.4, 0.6, [[(eg,  {"size":14,"color":ec})]], align=PP_ALIGN.CENTER)
+    add_text(s, x+0.2, cy+ch-0.8, cw-0.4, 0.7, [[("✋", {"size":28,"color":hc})]], align=PP_ALIGN.CENTER)
+add_text(s, 0.7, cy+ch+0.15, 11.93, 0.5, [[("越往右 —— 你越离不开它   ──────►", {"size":15,"color":GRAY})]],
          align=PP_ALIGN.CENTER)
 add_text(s, 0.7, 6.85, 11.93, 0.4, [[("先凭直觉选一个,记住它 —— 待会儿见分晓", {"size":15,"color":GRAY})]],
          align=PP_ALIGN.CENTER)
