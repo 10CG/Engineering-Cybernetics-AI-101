@@ -344,22 +344,24 @@ for i,(n,cmd,tag) in enumerate(rounds):
 
 # ===== S17 四层总览 =====
 s = new_slide()
-add_text(s, 1.0, 0.55, 11.3, 0.8, [[("把 AI 拆开看:四层(开一家餐厅)", {"size":30,"bold":True,"color":INK})]])
-layers = [("④ 应用","那道菜 —— 你打开的产品:ChatGPT、Claude、豆包",False),
-          ("③ harness","厨房和工具 —— 让厨师真能干活  ★今天重点",True),
-          ("② 模型","厨师的本事 —— GPT、Claude、DeepSeek 这些「型号」",False),
-          ("① 数据","食材 —— 用什么练出来的",False)]
+add_text(s, 1.0, 0.5, 11.3, 0.8, [[("把 AI 拆开看:四层(开一家餐厅)", {"size":30,"bold":True,"color":INK})]])
+# 每层标上"它回答什么问题",harness 与 应用 的区别就一目了然
+layers = [("④ 应用","那道菜(干哪件事):聊天、写代码、搜索、客服……",False),
+          ("③ harness","厨房(怎么让它能干活):记忆 / 工具 / 查资料  ★今天重点",True),
+          ("② 模型","厨师的本事(脑子多强):GPT、Claude、DeepSeek 这些「型号」",False),
+          ("① 数据","食材(用什么练的):海量文字",False)]
 for i,(k,d,hi) in enumerate(layers):
-    y = 1.55 + i*1.15
-    rrect(s, 2.2, y, 9.0, 0.95, RED if hi else LGRAY)
-    add_text(s, 2.5, y, 8.4, 0.95, [[(k+"    ", {"size":23,"bold":True,"color":(WHITE if hi else INK)}),
-                                      (d, {"size":16,"color":(PINK if hi else GRAY)})]],
+    y = 1.45 + i*1.12
+    rrect(s, 2.2, y, 9.0, 0.92, RED if hi else LGRAY)
+    add_text(s, 2.5, y, 8.4, 0.92, [[(k+"    ", {"size":22,"bold":True,"color":(WHITE if hi else INK)}),
+                                      (d, {"size":15,"color":(PINK if hi else GRAY)})]],
              anchor=MSO_ANCHOR.MIDDLE)
-add_text(s, 1.0, 6.4, 11.3, 0.9, [
-    [("注意:", {"size":15,"bold":True,"color":RED}),
-     ("「Claude」「ChatGPT」既指产品、也指里面的型号 ——", {"size":15,"color":INK})],
-    [("名字混着叫,正是大家分不清「产品」和「模型」的根源。", {"size":15,"color":INK})],
-], line_spacing=1.25)
+add_text(s, 1.0, 6.05, 11.3, 1.2, [
+    [("两层别搞混:", {"size":15,"bold":True,"color":RED}),
+     ("harness = 让它「能干活」(记忆/工具);　应用 = 把能力「端到一个场景」(聊天/写代码/客服)", {"size":15,"color":INK})],
+    [("同一个厨房 + 厨师,能开出风格不同的店。 ", {"size":14,"color":GRAY}),
+     ("(「Claude」「ChatGPT」既是产品名、也是型号名,别和模型层搞混)", {"size":14,"color":GRAY})],
+], line_spacing=1.3)
 
 # ===== S18 数据&模型 两句 =====
 s = new_slide()
