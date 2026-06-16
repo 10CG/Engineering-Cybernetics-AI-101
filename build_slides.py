@@ -138,32 +138,38 @@ add_text(s, 1.0, 2.6, 11.3, 1.0, [
     [("这把尺,钱学森 1978 年就造好了。", {"size":24,"color":INK})],
 ], line_spacing=1.4)
 
-# ===== S4 标尺 内容 =====
+# ===== S4 标尺 内容 + 技术革命时间线 =====
 s = new_slide()
-add_text(s, 1.0, 0.8, 11.3, 0.8, [[("一把尺,两种东西", {"size":28,"bold":True,"color":INK})]])
-rrect(s, 1.0, 2.0, 5.5, 3.0, LGRAY)
-add_text(s, 1.3, 2.3, 4.9, 2.5, [
-    [("技术革新", {"size":30,"bold":True,"color":BLUE})],
-    [("= 小改进", {"size":24,"color":INK})],
-    [("持续、渐进", {"size":18,"color":GRAY})],
-    [("(手机摄像头每年清晰一点)", {"size":16,"color":GRAY})],
+add_text(s, 1.0, 0.55, 11.3, 0.8, [[("一把尺,两种东西", {"size":28,"bold":True,"color":INK})]])
+rrect(s, 1.0, 1.5, 5.5, 2.4, LGRAY)
+add_text(s, 1.3, 1.75, 4.9, 2.0, [
+    [("技术革新", {"size":28,"bold":True,"color":BLUE})],
+    [("= 小改进(持续、渐进)", {"size":21,"color":INK})],
+    [("手机摄像头每年清晰一点", {"size":15,"color":GRAY})],
 ], line_spacing=1.3)
-rrect(s, 6.9, 2.0, 5.5, 3.0, RED)
-add_text(s, 7.2, 2.3, 4.9, 2.5, [
-    [("技术革命", {"size":30,"bold":True,"color":WHITE})],
-    [("= 让生产力「飞跃」", {"size":24,"bold":True,"color":WHITE})],
-    [("把社会推到新阶段", {"size":18,"color":WHITE})],
-    [("(蒸汽机直接催生了工业社会)", {"size":16,"color":PINK})],
+rrect(s, 6.9, 1.5, 5.5, 2.4, RED)
+add_text(s, 7.2, 1.75, 4.9, 2.0, [
+    [("技术革命", {"size":28,"bold":True,"color":WHITE})],
+    [("= 让生产力「飞跃」", {"size":21,"bold":True,"color":WHITE})],
+    [("把社会推到一个新阶段", {"size":15,"color":PINK})],
 ], line_spacing=1.3)
-add_text(s, 1.0, 5.35, 11.3, 1.0, [
-    [("钱学森点名的三大技术革命:", {"size":20,"color":INK})],
-    [("核能  ·  ", {"size":26,"bold":True,"color":INK}),
-     ("电子计算机", {"size":26,"bold":True,"color":RED}),
-     ("  ·  航天", {"size":26,"bold":True,"color":INK}),
-     ("    ← AI 正是从这条线长出来的", {"size":18,"color":GRAY})],
-], line_spacing=1.3)
-add_text(s, 1.0, 6.8, 11.3, 0.45, [[("↑ 你开场那一票:一阵风=炒作　·　好工具=技术革新　·　新时代=技术革命",
-                                      {"size":15,"color":RED})]])
+# 从古至今的技术革命时间线
+add_text(s, 1.0, 4.15, 11.3, 0.5, [[("AI 不是凭空蹦出来的 —— 它是技术革命这条线上,", {"size":18,"color":INK}),
+                                      ("最新的一环", {"size":18,"bold":True,"color":RED}),(":", {"size":18,"color":INK})]])
+tl = [("蒸汽机","1780s",LBLUE,BLUE,GRAY), ("电力","1880s",LBLUE,BLUE,GRAY),
+      ("计算机","1940s",LBLUE,BLUE,GRAY), ("AI","今天 · 我们在这",RED,WHITE,PINK)]
+tlw, tlgap, tx0, ty, tlh = 2.3, 0.67, 1.0, 4.95, 1.05
+for i,(nm,yr,fc,tc,yc) in enumerate(tl):
+    x = tx0 + i*(tlw+tlgap)
+    rrect(s, x, ty, tlw, tlh, fc)
+    add_text(s, x, ty+0.12, tlw, 0.55, [[(nm, {"size":20,"bold":True,"color":tc})]], align=PP_ALIGN.CENTER)
+    add_text(s, x, ty+0.62, tlw, 0.35, [[(yr, {"size":12,"color":yc})]], align=PP_ALIGN.CENTER)
+    if i < 3:
+        add_text(s, x+tlw, ty, tlgap, tlh, [[("→", {"size":26,"bold":True,"color":GRAY})]],
+                 align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
+add_text(s, 1.0, 6.55, 11.3, 0.5, [[("(蒸汽机、电力是毛泽东举的例,计算机是钱学森讲的)", {"size":13,"color":GRAY})]])
+add_text(s, 1.0, 7.0, 11.3, 0.4, [[("↑ 你开场那一票:一阵风=炒作　·　好工具=技术革新　·　新时代=技术革命",
+                                     {"size":14,"color":RED})]])
 
 # ===== 梯子 =====
 RUNGS = [("①  力","机器接管 → 蒸汽机 · 电力"),
