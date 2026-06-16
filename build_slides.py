@@ -196,11 +196,11 @@ def ladder_slide(title_runs, active, top_override=None, top_detail=None, note=No
     add_text(s, 0.7, 1.9, 2.6, 4.4, [
         [("每一次", {"size":18,"color":GRAY})],
         [("技术革命", {"size":20,"bold":True,"color":INK})],
-        [("人都把一项能力", {"size":18,"color":GRAY})],
+        [("人都把一种能力", {"size":18,"color":GRAY})],
         [("交给机器 ↑", {"size":18,"color":GRAY})],
     ], line_spacing=1.4)
     if note:
-        add_text(s, LX, 6.55, LW, 0.7, [[(note[0], note[1])]])
+        add_text(s, 1.0, 6.5, 11.5, 0.8, [[(note[0], note[1])]], line_spacing=1.2)
     return s
 
 # ===== S5 梯子 intro(桥+规律+钱学森金句+钩子)=====
@@ -246,7 +246,7 @@ ladder_slide([[("第四级 —— ", {"size":26,"bold":True,"color":INK}),
                (",这一次轮到了 ", {"size":26,"bold":True,"color":INK}),
                ("AI", {"size":26,"bold":True,"color":RED})]],
              4, top_override="AI", top_detail="★ 我们正在经历的这一格",
-             note=("前三次:机器接管力气、感官、手。这一次:机器开始接管「判断」。这就是为什么不一样。", {"size":17,"color":INK}))
+             note=("判断 = 处理信息、做决定。钱学森说:谁掌握它,谁就掌握控制 —— 这一次,这把钥匙交给了 AI。", {"size":17,"color":RED}))
 
 # ===== S11 维纳 =====
 s = new_slide()
