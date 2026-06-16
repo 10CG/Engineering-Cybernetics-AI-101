@@ -203,14 +203,30 @@ def ladder_slide(title_runs, active, top_override=None, top_detail=None, note=No
         add_text(s, LX, 6.55, LW, 0.7, [[(note[0], note[1])]])
     return s
 
-# ===== S5 梯子 intro =====
+# ===== S5 梯子 intro(桥+规律+钱学森金句+钩子)=====
 s = new_slide()
-bar(s, 1.0, 1.2, 0.6, 0.12, RED)
-add_text(s, 1.0, 1.4, 11.3, 1.0, [[("② 再上一架梯子", {"size":40,"bold":True,"color":INK})]])
-add_text(s, 1.0, 2.7, 11.3, 1.6, [
-    [("人类每一次技术革命,", {"size":28,"color":INK})],
-    [("都是把自己的一项能力,交给机器。", {"size":28,"bold":True,"color":RED})],
-], line_spacing=1.4)
+bar(s, 1.0, 0.8, 0.6, 0.12, RED)
+add_text(s, 1.0, 0.95, 11.3, 0.9, [[("② 尺之外,再上一架梯子", {"size":34,"bold":True,"color":INK})]])
+add_text(s, 1.0, 1.95, 11.3, 1.0, [
+    [("尺,量出一项技术「有多大」;", {"size":20,"color":GRAY})],
+    [("但它没回答 —— 这一次,机器到底动了人的「", {"size":20,"color":GRAY}),
+     ("什么", {"size":20,"bold":True,"color":RED}),
+     ("」?", {"size":20,"color":GRAY})],
+], line_spacing=1.35)
+add_text(s, 1.0, 3.25, 11.3, 1.2, [
+    [("钱学森看穿一条规律:", {"size":20,"color":INK})],
+    [("人类每一次技术革命,都是把自己的一种能力,", {"size":26,"bold":True,"color":INK}),
+     ("交给机器。", {"size":26,"bold":True,"color":RED})],
+], line_spacing=1.35)
+rrect(s, 1.0, 4.75, 11.3, 1.4, LBLUE)
+add_text(s, 1.4, 4.95, 10.5, 1.05, [
+    [("「人处理信息的能力,直接影响他控制事物的能力。」", {"size":21,"bold":True,"color":BLUE})],
+    [("—— 钱学森《工程控制论》序言", {"size":14,"color":GRAY})],
+], line_spacing=1.25)
+add_text(s, 1.0, 6.4, 11.3, 0.7, [
+    [("人把能力一样一样交出去,最后还剩下什么?", {"size":19,"bold":True,"color":INK}),
+     ("   ↓ 一级一级往上看", {"size":17,"color":RED})],
+])
 
 # ===== S6-S8 =====
 ladder_slide([[("梯子:第一级 —— ", {"size":26,"bold":True,"color":INK}),("力", {"size":26,"bold":True,"color":RED})]], 1)
