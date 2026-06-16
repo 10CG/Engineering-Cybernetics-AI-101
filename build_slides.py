@@ -107,22 +107,27 @@ add_text(s, 1.05, 4.7, 11.2, 1.4, [
     [("不教你怎么用,先帮你看懂", {"size":18,"color":GRAY})],
 ], line_spacing=1.3)
 
-# ===== S2 一个问题 =====
+# ===== S2 一个问题:三档寿命光谱 =====
 s = new_slide()
-add_text(s, 1.0, 1.0, 11.3, 1.0, [[("先想一个问题", {"size":22,"color":GRAY})]])
-add_text(s, 1.0, 1.9, 11.3, 2.2, [
-    [("AI 到底是一件", {"size":40,"bold":True,"color":INK})],
-    [("会改变世界的大事", {"size":48,"bold":True,"color":RED}),(",", {"size":40,"bold":True,"color":INK})],
-    [("还是又一波很快过去的", {"size":40,"bold":True,"color":INK}),
-     ("炒作", {"size":48,"bold":True,"color":BLUE}),("?", {"size":40,"bold":True,"color":INK})],
-], line_spacing=1.15)
-rrect(s, 1.0, 5.6, 5.6, 1.0, None, line=RED, line_w=2)
-add_text(s, 1.0, 5.6, 5.6, 1.0, [[("✋ 是「大事」的,举手", {"size":22,"bold":True,"color":RED})]],
-         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-rrect(s, 6.9, 5.6, 5.6, 1.0, None, line=BLUE, line_w=2)
-add_text(s, 6.9, 5.6, 5.6, 1.0, [[("✋ 是「炒作」的,举手", {"size":22,"bold":True,"color":BLUE})]],
-         align=PP_ALIGN.CENTER, anchor=MSO_ANCHOR.MIDDLE)
-add_text(s, 1.0, 6.8, 11.3, 0.5, [[("记住你的判断 —— 15 分钟后再看你改不改", {"size":16,"color":GRAY})]])
+add_text(s, 0.7, 0.7, 12.0, 0.9, [[("20 年后回头看,", {"size":34,"bold":True,"color":INK}),
+                                    ("AI 会是哪一种?", {"size":34,"bold":True,"color":RED})]])
+# 三张卡:(标题, [两行说明], 填充, 标题色, 说明色, 手色)
+cards = [("一阵风",   ["热一两年","就没人提了"],     LGRAY, INK,   INK,  INK),
+         ("一件好工具", ["留下来,","但没改变什么"],   LBLUE, BLUE,  INK,  BLUE),
+         ("一个新时代", ["像电、像互联网","从此回不去"], RED,   WHITE, PINK, WHITE)]
+cw, cgap, x0, cy, ch = 3.6, 0.57, 0.7, 1.9, 3.5
+for i,(t,desc,fc,tc,dc,hc) in enumerate(cards):
+    x = x0 + i*(cw+cgap)
+    rrect(s, x, cy, cw, ch, fc)
+    add_text(s, x+0.2, cy+0.35, cw-0.4, 0.9, [[(t, {"size":26,"bold":True,"color":tc})]], align=PP_ALIGN.CENTER)
+    add_text(s, x+0.2, cy+1.5, cw-0.4, 1.2, [[(desc[0], {"size":17,"color":dc})],
+                                              [(desc[1], {"size":17,"color":dc})]],
+             align=PP_ALIGN.CENTER, line_spacing=1.2)
+    add_text(s, x+0.2, cy+ch-0.95, cw-0.4, 0.8, [[("✋", {"size":30,"color":hc})]], align=PP_ALIGN.CENTER)
+add_text(s, 0.7, cy+ch+0.15, 11.93, 0.5, [[("越往右 —— 影响越久、越深   ──────►", {"size":15,"color":GRAY})]],
+         align=PP_ALIGN.CENTER)
+add_text(s, 0.7, 6.85, 11.93, 0.4, [[("先凭直觉选一个,记住它 —— 待会儿见分晓", {"size":15,"color":GRAY})]],
+         align=PP_ALIGN.CENTER)
 
 # ===== S3 标尺 标题 =====
 s = new_slide()
@@ -150,13 +155,15 @@ add_text(s, 7.2, 2.3, 4.9, 2.5, [
     [("把社会推到新阶段", {"size":18,"color":WHITE})],
     [("(蒸汽机直接催生了工业社会)", {"size":16,"color":PINK})],
 ], line_spacing=1.3)
-add_text(s, 1.0, 5.5, 11.3, 1.2, [
+add_text(s, 1.0, 5.35, 11.3, 1.0, [
     [("钱学森点名的三大技术革命:", {"size":20,"color":INK})],
     [("核能  ·  ", {"size":26,"bold":True,"color":INK}),
      ("电子计算机", {"size":26,"bold":True,"color":RED}),
      ("  ·  航天", {"size":26,"bold":True,"color":INK}),
      ("    ← AI 正是从这条线长出来的", {"size":18,"color":GRAY})],
 ], line_spacing=1.3)
+add_text(s, 1.0, 6.8, 11.3, 0.45, [[("↑ 你开场那一票:一阵风=炒作　·　好工具=技术革新　·　新时代=技术革命",
+                                      {"size":15,"color":RED})]])
 
 # ===== 梯子 =====
 RUNGS = [("①  力","机器接管 → 蒸汽机 · 电力"),
