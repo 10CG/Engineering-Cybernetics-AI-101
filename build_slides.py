@@ -410,7 +410,7 @@ add_text(s, 1.5, 5.4, 10.3, 1.1, [[("AI 不是记性好,是有人帮它管理了
 s = new_slide(); handson_badge(s)
 add_text(s, 1.0, 0.8, 9.5, 0.8, [[("动手② 三连验证", {"size":32,"bold":True,"color":INK})]])
 demos = [("1","1M 上下文","喂一本书 → 考细节(强)/ 问书里没有的(看它幻觉)"),
-         ("2","换个脑子","CCC Switch 切 Claude↔DeepSeek:同一个壳,换个模型"),
+         ("2","换个脑子","CC Switch 切 Claude↔DeepSeek:同一个壳,换个模型"),
          ("3","让它记住你","改一行 CLAUDE.md → 新开对话它却认识你了")]
 for i,(n,t,d) in enumerate(demos):
     y = 2.1 + i*1.5
